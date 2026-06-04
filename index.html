@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 ANIMAL | 四柱推命ベースの5アニマル自動解析</title>
+    <meta name="description" content="四柱推命の命式からあなたの多面的な個性を5つのアニマルで解き明かす、洗練されたセルフ解析ツール。">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#f3e5d8',
+                            DEFAULT: '#c5a880',
+                            dark: '#9a7c56',
+                        },
+                        emerald: {
+                            light: '#1f3530',
+                            DEFAULT: '#0f201d',
+                            dark: '#081311',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Noto Serif JP', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-emerald-dark via-emerald-light to-emerald-dark text-slate-100 min-h-screen font-sans selection:bg-gold selection:text-emerald-dark flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="border-b border-white/5 py-6 px-8 backdrop-blur-md sticky top-0 z-50 bg-emerald-dark/40">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="font-serif tracking-[0.25em] text-gold text-lg lg:text-xl font-light">5 ANIMAL</span>
+                <span class="text-[9px] tracking-[0.3em] text-white/40 uppercase">Personality Analysis</span>
+            </div>
+            <div class="text-xs text-white/50 border border-white/10 px-3 py-1 rounded-full font-light backdrop-blur-sm">
+                Professional Counseling Tool
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 px-4 max-w-7xl mx-auto w-full flex flex-col justify-center">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-14" id="hero-section">
+            <h1 class="font-serif text-3xl lg:text-5xl font-light text-gold-light tracking-wide mb-4 leading-relaxed">
+                多面的な個性を紐解く、<br class="hidden sm:inline" /><span class="font-serif text-gold italic">5アニマル</span>自動解析
+            </h1>
+            <p class="text-sm lg:text-base text-white/60 font-light leading-relaxed max-w-xl mx-auto">
+                東洋の叡智である四柱推命をベースに、年柱・月柱・日柱・時柱のエネルギーを精密に算出。あなたの本質から窮地の姿まで、5つの側面を美しく視覚化します。
+            </p>
+        </section>
+
+        <!-- Input Form Section -->
+        <section class="max-w-xl mx-auto w-full mb-20 bg-white/[0.02] border border-white/10 rounded-2xl p-8 lg:p-10 backdrop-blur-md shadow-2xl" id="input-section">
+            <form id="diagnose-form" class="space-y-8">
+                
+                <!-- Birth Date -->
+                <div class="space-y-3">
+                    <label for="birth-date" class="block text-xs font-medium text-gold tracking-widest uppercase">生年月日</label>
+                    <div class="relative">
+                        <input type="date" id="birth-date" required
+                               min="1940-01-01" max="2030-12-31"
+                               class="w-full bg-emerald-dark/60 border border-white/10 rounded-lg px-4 py-3.5 text-slate-100 placeholder-white/20 focus:outline-none focus:border-gold/50 transition-colors duration-300 font-light text-sm" />
+                    </div>
+                    <span class="block text-[10px] text-white/40">※ 対象範囲：1940年1月1日 〜 2030年12月31日</span>
+                </div>
+
+                <!-- Birth Time -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="block text-xs font-medium text-gold tracking-widest uppercase">出生時間 (オプション)</label>
+                        <label class="inline-flex items-center space-x-2 cursor-pointer text-xs text-white/50 hover:text-white/80 transition-colors">
+                            <input type="checkbox" id="time-unknown" class="rounded border-white/10 bg-emerald-dark/80 text-gold focus:ring-0 focus:ring-offset-0" />
+                            <span>出生時間を伏せる（不明）</span>
+                        </label>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4" id="time-picker-wrapper">
+                        <div class="space-y-1">
+                            <select id="birth-hour" class="w-full bg-emerald-dark/60 border border-white/10 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-gold/50 transition-colors duration-300 font-light text-sm">
+                                <option value="" disabled selected>時</option>
+                                <script>
+                                    for(let i = 0; i < 24; i++) {
+                                        document.write(`<option value="${i}">${i.toString().padStart(2, '0')} 時</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <select id="birth-minute" class="w-full bg-emerald-dark/60 border border-white/10 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-gold/50 transition-colors duration-300 font-light text-sm">
+                                <option value="" disabled selected>分</option>
+                                <script>
+                                    for(let i = 0; i < 60; i += 5) {
+                                        document.write(`<option value="${i}">${i.toString().padStart(2, '0')} 分</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                    </div>
+                    <span class="block text-[10px] text-white/40" id="time-hint">※ 出生時間が不明な場合は「隠れ」の算出に標準的な正午（12:00）を用います。</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-gold/90 via-gold to-gold/90 hover:from-gold-dark hover:to-gold-dark text-emerald-dark font-medium rounded-lg shadow-lg shadow-gold/10 hover:shadow-gold/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 tracking-widest text-sm uppercase">
+                    解析を開始する
+                </button>
+            </form>
+        </section>
+
+        <!-- Diagnose Result Area (Hidden initially) -->
+        <section id="result-section" class="hidden space-y-16 animate-fadeIn">
+            
+            <div class="text-center space-y-3">
+                <span class="text-[10px] tracking-[0.3em] text-gold uppercase">Diagnosis Completed</span>
+                <h2 class="font-serif text-2xl lg:text-4xl font-light text-slate-100" id="result-title">診断結果</h2>
+                <p class="text-xs text-white/40 font-light" id="result-subtitle"></p>
+            </div>
+
+            <!-- 5 Animal Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 xl:gap-8" id="animal-cards-container">
+                <!-- Cards will be dynamically generated by JS -->
+            </div>
+
+            <!-- Detailed Four Pillars Table -->
+            <div class="max-w-4xl mx-auto bg-white/[0.01] border border-white/10 rounded-2xl p-6 lg:p-8 backdrop-blur-md space-y-6">
+                <div class="flex items-center space-x-3 border-b border-white/10 pb-4">
+                    <i data-lucide="file-text" class="text-gold w-5 h-5"></i>
+                    <h3 class="font-serif text-lg text-gold-light font-light tracking-wider">算出された四柱推命の命式</h3>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center text-sm font-light border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/5 text-gold">
+                                <th class="py-3 px-4 font-normal text-left text-xs uppercase tracking-wider text-white/40">要素</th>
+                                <th class="py-3 px-4 font-normal text-xs uppercase tracking-wider">年柱 <span class="block text-[10px] text-white/30 font-light mt-0.5">（祖先・社会）</span></th>
+                                <th class="py-3 px-4 font-normal text-xs uppercase tracking-wider">月柱 <span class="block text-[10px] text-white/30 font-light mt-0.5">（両親・環境）</span></th>
+                                <th class="py-3 px-4 font-normal text-xs uppercase tracking-wider">日柱 <span class="block text-[10px] text-white/30 font-light mt-0.5">（自分自身・配偶者）</span></th>
+                                <th class="py-3 px-4 font-normal text-xs uppercase tracking-wider">時柱 <span class="block text-[10px] text-white/30 font-light mt-0.5">（子孫・晩年）</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5" id="pillar-table-body">
+                            <!-- Rows filled dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="text-[10px] text-white/30 font-light leading-relaxed space-y-1">
+                    <p>※ 【本質】は日柱の十二運星から、【表面】は月柱の十二運星から、【意思】は年柱の十二運星から、【希望】は時柱の十二運星からそれぞれ算出されています。</p>
+                    <p>※ 【隠れ】は、極限状態で現れる潜在的な姿として、月柱本来の月干基準による十二運星から導き出されています。</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-center">
+                <button id="reset-btn" class="flex items-center space-x-2 border border-white/20 hover:border-gold/50 hover:text-gold text-white/70 px-6 py-3 rounded-lg text-sm transition-all duration-300 font-light">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    <span>別の人を診断する</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-6 px-8 text-center text-[10px] text-white/30 font-light">
+        <div class="max-w-7xl mx-auto">
+            &copy; 2026 5 ANIMAL. All Rights Reserved. Powered by Eastern Astrology Logic.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
